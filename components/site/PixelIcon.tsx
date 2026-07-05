@@ -196,6 +196,24 @@ const ICONS: Record<string, string[]> = {
     '.GDDDDDG..',
     '..GDDDG...',
     '...GGG....'
+  ],
+  menu: [
+    'GGGGGGGGGG',
+    '..........',
+    'GGGGGGGGGG',
+    '..........',
+    'GGGGGGGGGG'
+  ],
+  close: [
+    'GG......GG',
+    '.GG....GG.',
+    '..GG..GG..',
+    '...GGGG...',
+    '....GG....',
+    '...GGGG...',
+    '..GG..GG..',
+    '.GG....GG.',
+    'GG......GG'
   ]
 };
 

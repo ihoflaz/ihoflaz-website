@@ -134,12 +134,14 @@ function Voxel({
   rows,
   pixel = 0.22,
   position,
-  rotation
+  rotation,
+  opacity = 1
 }: {
   rows: string[];
   pixel?: number;
   position: [number, number, number];
   rotation?: [number, number, number];
+  opacity?: number;
 }) {
   const ref = useRef<THREE.InstancedMesh>(null);
 
@@ -179,7 +181,11 @@ function Voxel({
       rotation={rotation}
     >
       <boxGeometry args={[pixel * 0.94, pixel * 0.94, pixel * 0.94]} />
-      <meshBasicMaterial toneMapped={false} />
+      <meshBasicMaterial
+        toneMapped={false}
+        transparent={opacity < 1}
+        opacity={opacity}
+      />
     </instancedMesh>
   );
 }
@@ -211,22 +217,72 @@ function FloatingHardware({
 
   const speed = quality === 'high' ? 1.3 : 0.9;
 
+  // Mobilde (low) nesneler ekran kenarlarına ve uzağa taşınır, küçülür ve
+  // yarı saydamlaşır — dar ekranda metinle çakışmasınlar diye.
+  const low = quality === 'low';
+  const opacity = low ? 0.5 : 1;
+  const layout = low
+    ? {
+        crt: { pos: [-2.6, 4, -6.5], px: 0.15 },
+        floppy: { pos: [2.6, 3.8, -6.5], px: 0.13 },
+        mouse: { pos: [2.5, -5, -6.5], px: 0.12 },
+        chip: { pos: [-2.6, -4.8, -6.5], px: 0.13 },
+        keyboard: { pos: [0, -6.8, -8], px: 0.15 }
+      }
+    : {
+        crt: { pos: [-5.6, 1.8, -3], px: 0.22 },
+        floppy: { pos: [5.4, 1.9, -2.6], px: 0.18 },
+        mouse: { pos: [5.2, -2.6, -3.2], px: 0.17 },
+        chip: { pos: [-5.2, -2.8, -3.6], px: 0.18 },
+        keyboard: { pos: [0.5, -3.4, -5], px: 0.22 }
+      };
+
   return (
     <group ref={group}>
       <Float speed={speed} rotationIntensity={0.35} floatIntensity={0.8}>
-        <Voxel rows={CRT} pixel={0.22} position={[-5.6, 1.8, -3]} rotation={[0.05, 0.5, 0]} />
+        <Voxel
+          rows={CRT}
+          pixel={layout.crt.px}
+          position={layout.crt.pos as [number, number, number]}
+          rotation={[0.05, 0.5, 0]}
+          opacity={opacity}
+        />
       </Float>
       <Float speed={speed * 1.1} rotationIntensity={0.45} floatIntensity={1}>
-        <Voxel rows={FLOPPY} pixel={0.18} position={[5.4, 1.9, -2.6]} rotation={[0.1, -0.4, 0.1]} />
+        <Voxel
+          rows={FLOPPY}
+          pixel={layout.floppy.px}
+          position={layout.floppy.pos as [number, number, number]}
+          rotation={[0.1, -0.4, 0.1]}
+          opacity={opacity}
+        />
       </Float>
       <Float speed={speed * 0.9} rotationIntensity={0.4} floatIntensity={0.9}>
-        <Voxel rows={MOUSE} pixel={0.17} position={[5.2, -2.6, -3.2]} rotation={[0, -0.6, -0.1]} />
+        <Voxel
+          rows={MOUSE}
+          pixel={layout.mouse.px}
+          position={layout.mouse.pos as [number, number, number]}
+          rotation={[0, -0.6, -0.1]}
+          opacity={opacity}
+        />
       </Float>
       <Float speed={speed * 1.2} rotationIntensity={0.5} floatIntensity={1.1}>
-        <Voxel rows={CHIP} pixel={0.18} position={[-5.2, -2.8, -3.6]} rotation={[0.2, 0.7, 0]} />
+        <Voxel
+          rows={CHIP}
+          pixel={layout.chip.px}
+          position={layout.chip.pos as [number, number, number]}
+          rotation={[0.2, 0.7, 0]}
+          opacity={opacity}
+        />
       </Float>
       <Float speed={speed * 0.8} rotationIntensity={0.3} floatIntensity={0.7}>
-        <Voxel rows={KEYBOARD} pixel={0.22} position={[0.5, -3.4, -5]} rotation={[0.4, 0.2, 0]} />
+        <Voxel
+          rows={KEYBOARD}
+          pixel={layout.keyboard.px}
+          position={layout.keyboard.pos as [number, number, number]}
+          rotation={[0.4, 0.2, 0]}
+          opacity={opacity}
+        />
       </Float>
     </group>
   );

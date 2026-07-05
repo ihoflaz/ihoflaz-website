@@ -34,7 +34,7 @@ export default function Hero({
   return (
     <section
       id="top"
-      className="relative flex min-h-svh flex-col items-center justify-center px-5 sm:px-8"
+      className="relative flex min-h-svh flex-col items-center justify-center px-5 pb-24 pt-28 sm:px-8"
     >
       <div className="w-full max-w-3xl">
         {/* Açılış satırları */}

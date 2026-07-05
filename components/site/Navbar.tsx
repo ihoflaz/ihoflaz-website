@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
+import PixelIcon from './PixelIcon';
 
 const sections = [
   'about',
@@ -94,11 +95,11 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="focus-ring font-mono text-xl leading-none text-shell-green lg:hidden"
+            className="focus-ring flex h-8 w-8 items-center justify-center border border-shell-dim transition-colors hover:border-shell-green lg:hidden"
             aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
             aria-expanded={open}
           >
-            {open ? '[x]' : '[≡]'}
+            <PixelIcon name={open ? 'close' : 'menu'} size={16} />
           </button>
         </div>
       </nav>

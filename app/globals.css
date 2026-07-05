@@ -18,6 +18,52 @@ body {
   line-height: 1.55;
 }
 
+/* ── Piksel art cursor seti ──────────────────────────────────────────
+   cursor kalıtsal olduğu için body'deki ok tüm sayfaya yayılır;
+   etkileşimli öğeler kendi formunu alır. Her kuralda anahtar kelime
+   fallback'i var (SVG cursor desteklemeyen tarayıcılar için). */
+body {
+  cursor: url('/cursors/arrow.svg') 0 0, default;
+}
+a,
+button:not(:disabled),
+[role='button'],
+select,
+summary,
+input[type='checkbox'],
+input[type='radio'],
+label[for] {
+  cursor: url('/cursors/pointer.svg') 12 0, pointer;
+}
+input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']),
+textarea {
+  cursor: url('/cursors/text.svg') 15 16, text;
+}
+button:disabled,
+[disabled],
+[aria-disabled='true'] {
+  cursor: url('/cursors/not-allowed.svg') 16 16, not-allowed;
+}
+.cursor-wait,
+.cursor-progress {
+  cursor: url('/cursors/wait.svg') 16 16, wait !important;
+}
+.cursor-move {
+  cursor: url('/cursors/move.svg') 16 16, move !important;
+}
+.cursor-crosshair {
+  cursor: url('/cursors/crosshair.svg') 16 16, crosshair !important;
+}
+.cursor-grab {
+  cursor: url('/cursors/grab.svg') 16 8, grab !important;
+}
+.cursor-grabbing {
+  cursor: url('/cursors/grab.svg') 16 8, grabbing !important;
+}
+.cursor-not-allowed {
+  cursor: url('/cursors/not-allowed.svg') 16 16, not-allowed !important;
+}
+
 ::selection {
   background: #00ff41;
   color: #010401;
