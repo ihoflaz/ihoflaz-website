@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "about": "about",
+    "experience": "experience",
+    "projects": "projects",
+    "github": "github",
+    "skills": "skills",
+    "websites": "websites",
+    "contact": "contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "viewProjects": "./projects",
+    "contactMe": "./contact",
+    "downloadCv": "download CV",
+    "scroll": "scroll down",
+    "loginLine": "Last login: today on tty1",
+    "sysOk": "all systems operational"
+  },
+  "about": {
+    "cmd": "cat about.txt",
+    "title": "About Me",
+    "subtitle": "More than writing code",
+    "education": "Education",
+    "languages": "Languages",
+    "location": "Location",
+    "yearsExp": "years experience",
+    "projectsDone": "projects",
+    "technologies": "technologies"
+  },
+  "experience": {
+    "cmd": "history --work",
+    "title": "Experience",
+    "subtitle": "The road so far"
+  },
+  "projects": {
+    "cmd": "ls ~/projects",
+    "title": "Projects",
+    "subtitle": "From the web to embedded systems — things I build",
+    "featured": "featured",
+    "viewCode": "[ code ]",
+    "viewLive": "[ live ]",
+    "showMore": "[ show more ]",
+    "showLess": "[ show less ]"
+  },
+  "github": {
+    "cmd": "git log --repos",
+    "title": "GitHub",
+    "subtitle": "My open-source work and latest repositories",
+    "stars": "stars",
+    "forks": "forks",
+    "updated": "updated",
+    "viewProfile": "[ my github profile ]",
+    "noRepos": "repositories cannot be loaded right now."
+  },
+  "skills": {
+    "cmd": "pkg list --installed",
+    "title": "Skills",
+    "subtitle": "Technologies I work with",
+    "frontend": "frontend",
+    "backend": "backend",
+    "mobile": "mobile",
+    "database": "database",
+    "tools": "tools",
+    "ai": "ai + embedded"
+  },
+  "websites": {
+    "cmd": "ping -c 9 websites",
+    "title": "Live Websites",
+    "subtitle": "Websites I built and shipped to production"
+  },
+  "contact": {
+    "cmd": "mail -s \"hello\"",
+    "title": "Contact",
+    "subtitle": "Have a project in mind? Let's talk.",
+    "email": "email",
+    "phone": "phone",
+    "location": "location",
+    "socials": "social"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "builtWith": "Compiled with Next.js + Three.js · exit 0"
+  }
+}

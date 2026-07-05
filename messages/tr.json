@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "about": "hakkimda",
+    "experience": "deneyim",
+    "projects": "projeler",
+    "github": "github",
+    "skills": "yetenekler",
+    "websites": "siteler",
+    "contact": "iletisim"
+  },
+  "hero": {
+    "greeting": "Merhaba, ben",
+    "viewProjects": "./projeler",
+    "contactMe": "./iletisim",
+    "downloadCv": "CV indir",
+    "scroll": "asagi kaydir",
+    "loginLine": "Son giriş: bugün, tty1 üzerinden",
+    "sysOk": "tüm sistemler çalışıyor"
+  },
+  "about": {
+    "cmd": "cat hakkimda.txt",
+    "title": "Hakkımda",
+    "subtitle": "Kod yazmaktan fazlası",
+    "education": "Eğitim",
+    "languages": "Diller",
+    "location": "Konum",
+    "yearsExp": "yıl deneyim",
+    "projectsDone": "proje",
+    "technologies": "teknoloji"
+  },
+  "experience": {
+    "cmd": "history --is",
+    "title": "Deneyim",
+    "subtitle": "Bugüne kadar kat ettiğim yol"
+  },
+  "projects": {
+    "cmd": "ls ~/projeler",
+    "title": "Projeler",
+    "subtitle": "Web'den gömülü sistemlere, üzerinde çalıştığım işler",
+    "featured": "öne çıkan",
+    "viewCode": "[ kod ]",
+    "viewLive": "[ canlı ]",
+    "showMore": "[ daha fazla göster ]",
+    "showLess": "[ daha az göster ]"
+  },
+  "github": {
+    "cmd": "git log --repolar",
+    "title": "GitHub",
+    "subtitle": "Açık kaynak çalışmalarım ve güncel repolarım",
+    "stars": "yıldız",
+    "forks": "çatal",
+    "updated": "güncelleme",
+    "viewProfile": "[ github profilim ]",
+    "noRepos": "repolar şu anda yüklenemiyor."
+  },
+  "skills": {
+    "cmd": "pkg list --kurulu",
+    "title": "Yetenekler",
+    "subtitle": "Birlikte çalıştığım teknolojiler",
+    "frontend": "frontend",
+    "backend": "backend",
+    "mobile": "mobil",
+    "database": "veritabani",
+    "tools": "araclar",
+    "ai": "yapay-zeka + gomulu"
+  },
+  "websites": {
+    "cmd": "ping -c 9 siteler",
+    "title": "Yayındaki Siteler",
+    "subtitle": "Geliştirdiğim ve yayına aldığım web siteleri"
+  },
+  "contact": {
+    "cmd": "mail -s \"merhaba\"",
+    "title": "İletişim",
+    "subtitle": "Bir proje mi var? Konuşalım.",
+    "email": "e-posta",
+    "phone": "telefon",
+    "location": "konum",
+    "socials": "sosyal"
+  },
+  "footer": {
+    "rights": "Tüm hakları saklıdır.",
+    "builtWith": "Next.js + Three.js ile derlendi · exit 0"
+  }
+}

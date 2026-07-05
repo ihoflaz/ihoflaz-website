@@ -1,0 +1,74 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+// Serbest anahtar-değer ayar deposu: SEO metinleri, analytics ID'leri,
+// kişisel bilgiler, GitHub entegrasyon ayarları vb.
+model Setting {
+  key   String @id
+  value String
+}
+
+model Project {
+  id           Int      @id @default(autoincrement())
+  slug         String   @unique
+  titleTr      String
+  titleEn      String
+  descTr       String
+  descEn       String
+  technologies String   // JSON string dizisi
+  githubUrl    String?
+  liveUrl      String?
+  icon         String? // lucide-react ikon adı
+  accent       String? // cyan | violet | pink | blue | amber | emerald | orange | rose
+  featured     Boolean  @default(false)
+  visible      Boolean  @default(true)
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Experience {
+  id           Int      @id @default(autoincrement())
+  titleTr      String
+  titleEn      String
+  company      String
+  dateTr       String
+  dateEn       String
+  descTr       String
+  descEn       String
+  technologies String   // JSON string dizisi
+  visible      Boolean  @default(true)
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Skill {
+  id       Int     @id @default(autoincrement())
+  name     String
+  category String // frontend | backend | mobile | database | tools | ai
+  visible  Boolean @default(true)
+  order    Int     @default(0)
+}
+
+model Website {
+  id      Int     @id @default(autoincrement())
+  url     String
+  label   String?
+  visible Boolean @default(true)
+  order   Int     @default(0)
+}

@@ -1,0 +1,27 @@
+services:
+  web:
+    build: .
+    container_name: ihoflaz-website
+    restart: unless-stopped
+    # Sadece localhost'a bağlanır; dış dünyaya nginx üzerinden açılır
+    ports:
+      - '127.0.0.1:${HOST_PORT:-3007}:3000'
+    environment:
+      DATABASE_URL: 'file:/app/data/prod.db'
+      AUTH_SECRET: '${AUTH_SECRET:?AUTH_SECRET .env dosyasinda tanimlanmali}'
+      ADMIN_EMAIL: '${ADMIN_EMAIL:-info@ihoflaz.com}'
+      ADMIN_PASSWORD: '${ADMIN_PASSWORD:?ADMIN_PASSWORD .env dosyasinda tanimlanmali}'
+      NEXT_PUBLIC_SITE_URL: '${NEXT_PUBLIC_SITE_URL:-https://ihoflaz.com}'
+      GITHUB_TOKEN: '${GITHUB_TOKEN:-}'
+      COOKIE_SECURE: '${COOKIE_SECURE:-1}'
+    volumes:
+      - ihoflaz-data:/app/data
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/tr']
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  ihoflaz-data:

@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  @apply bg-void text-shell-soft antialiased;
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+::selection {
+  background: #00ff41;
+  color: #010401;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #010401;
+}
+::-webkit-scrollbar-thumb {
+  background: #0b3d1c;
+  border: 1px solid #1e7a34;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1e7a34;
+}
+
+@layer components {
+  /* Fosfor parıltılı başlık metni */
+  .gradient-text {
+    color: #00ff41;
+    text-shadow:
+      0 0 6px rgba(0, 255, 65, 0.55),
+      0 0 24px rgba(0, 255, 65, 0.25);
+  }
+
+  /* Terminal paneli (admin dahil her yerde kullanılır) */
+  .glass {
+    @apply border border-line bg-surface/85;
+    box-shadow: inset 0 0 24px rgba(0, 255, 65, 0.04);
+  }
+
+  .section-pad {
+    @apply mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 md:py-28;
+  }
+
+  .chip {
+    @apply inline-flex items-center border border-shell-dim/60 bg-void/60 px-2 py-0.5 text-base leading-tight text-shell-mid;
+  }
+  .chip::before {
+    content: '[';
+    color: #1e7a34;
+    margin-right: 1px;
+  }
+  .chip::after {
+    content: ']';
+    color: #1e7a34;
+    margin-left: 1px;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shell-green/80 focus-visible:ring-offset-2 focus-visible:ring-offset-void;
+  }
+
+  /* Köşeli parantezli terminal butonu */
+  .btn-shell {
+    @apply focus-ring inline-flex items-center gap-2 border border-shell-green/60 bg-void/70 px-5 py-2.5 font-display text-[11px] uppercase tracking-widest text-shell-bright transition-colors;
+  }
+  .btn-shell:hover {
+    @apply border-shell-green bg-shell-green text-void;
+    text-shadow: none;
+  }
+  .btn-shell-solid {
+    @apply focus-ring inline-flex items-center gap-2 border border-shell-green bg-shell-green px-5 py-2.5 font-display text-[11px] uppercase tracking-widest text-void transition-colors;
+  }
+  .btn-shell-solid:hover {
+    @apply bg-shell-bright border-shell-bright;
+  }
+
+  /* Komut istemi satırı */
+  .prompt-line {
+    @apply font-mono text-lg text-shell-mid;
+  }
+  .prompt-line .host {
+    color: #5fdd80;
+  }
+  .prompt-line .cmd {
+    color: #c8ffd4;
+  }
+
+  /* Yanıp sönen blok imleç */
+  .cursor-block::after {
+    content: '█';
+    @apply animate-blink text-shell-green;
+    margin-left: 2px;
+  }
+}
+
+@layer utilities {
+  .pixelated {
+    image-rendering: pixelated;
+  }
+}
+
+/* CRT tarama çizgileri + vinyet — tüm sayfanın üstünde, tıklamayı engellemez */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  /* Okunabilirlik için hafif tutuldu: ince ve düşük opaklıkta çizgiler */
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 3px,
+      rgba(0, 0, 0, 0.08) 3px,
+      rgba(0, 0, 0, 0.08) 4px
+    ),
+    radial-gradient(
+      ellipse 120% 90% at 50% 50%,
+      rgba(0, 0, 0, 0) 65%,
+      rgba(0, 10, 2, 0.22) 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-overlay {
+    background: none;
+  }
+}
